@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uttoron | Official Group Portal</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* CSS Variables & Theme Setup */
+    :root {
+      --primary: #c94a29;       /* Warm Terracotta / Festive Red */
+      --primary-dark: #8c2a11;
+      --secondary: #d4af37;     /* Elegant Gold */
+      --bg-light: #fdfbf7;      /* Warm Parchment White */
+      --card-bg: #ffffff;
+      --text-main: #2b2b2b;
+      --text-muted: #666666;
+      --nav-bg: rgba(253, 251, 247, 0.95);
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      --radius: 12px;
+      --transition: all 0.3s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* Header & Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--nav-bg);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 8%;
+    }
+
+    .logo {
+      font-family: 'Cinzel', serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: 1.5px;
+    }
+
+    nav {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      padding: 0.5rem 0.8rem;
+      position: relative;
+      transition: var(--transition);
+      font-family: inherit;
+    }
+
+    .nav-btn::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 2.5px;
+      background: var(--primary);
+      transition: var(--transition);
+      transform: translateX(-50%);
+    }
+
+    .nav-btn:hover, .nav-btn.active {
+      color: var(--primary);
+    }
+
+    .nav-btn.active::after {
+      width: 100%;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+      min-height: 70vh;
+    }
+
+    /* Tab Sections */
+    .tab-content {
+      display: none;
+      animation: fadeIn 0.4s ease-in-out forwards;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section Headings */
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: 2.2rem;
+      color: var(--primary-dark);
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+      font-size: 1.05rem;
+    }
+
+    /* HOME TAB */
+    .hero-banner {
+      background: linear-gradient(135deg, rgba(201, 74, 41, 0.9), rgba(140, 42, 17, 0.9)), url('https://picsum.photos/1200/500?culture') center/cover;
+      color: white;
+      text-align: center;
+      padding: 4.5rem 2rem;
+      border-radius: var(--radius);
+      margin-bottom: 3rem;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-banner h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero-banner p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .info-card {
+      background: var(--card-bg);
+      padding: 2.5rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 3rem;
+      border-left: 5px solid var(--secondary);
+    }
+
+    .info-card h3 {
+      color: var(--primary);
+      margin-bottom: 1rem;
+      font-size: 1.4rem;
+    }
+
+    .home-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .home-gallery img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+
+    .home-gallery img:hover {
+      transform: translateY(-5px);
+    }
+
+    /* EVENTS TAB */
+    .event-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+
+    .event-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border-top: 4px solid var(--primary);
+      transition: var(--transition);
+    }
+
+    .event-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .event-img {
+      height: 180px;
+      background: #ddd;
+      overflow: hidden;
+    }
+
+    .event-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .event-body {
+      padding: 1.5rem;
+      flex-grow: 1;
+    }
+
+    .event-badge {
+      display: inline-block;
+      background: rgba(212, 175, 55, 0.2);
+      color: #937408;
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .event-title {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+      color: var(--primary-dark);
+    }
+
+    /* MEDIA TAB */
+    .media-section {
+      margin-bottom: 3rem;
+    }
+
+    .media-section h3 {
+      font-size: 1.4rem;
+      margin-bottom: 1.2rem;
+      color: var(--primary);
+      border-bottom: 2px solid #eee;
+      padding-bottom: 0.5rem;
+    }
+
+    .drive-banner {
+      background: linear-gradient(135deg, #f0f7ff, #e3effd);
+      border: 1px dashed #0066cc;
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .btn-drive {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #0066cc;
+      color: white;
+      text-decoration: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 6px;
+      font-weight: 600;
+      margin-top: 0.75rem;
+      transition: var(--transition);
+    }
+
+    .btn-drive:hover {
+      background: #004d99;
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* MAGAZINE TAB */
+    .magazine-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .magazine-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 2rem;
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .magazine-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .magazine-icon {
+      font-size: 3rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    .btn-pdf {
+      display: inline-block;
+      margin-top: 1rem;
+      background: var(--primary);
+      color: white;
+      text-decoration: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+
+    .btn-pdf:hover {
+      background: var(--primary-dark);
+    }
+
+    /* CONTACTS & SOCIALS TAB */
+    .contact-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .contact-box {
+      background: var(--card-bg);
+      padding: 2rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .social-links {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .social-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      text-decoration: none;
+      color: var(--text-main);
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      background: #f8f8f8;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .social-item i {
+      font-size: 1.4rem;
+    }
+
+    .social-item.fb:hover { background: #1877f2; color: white; }
+    .social-item.insta:hover { background: #e1306c; color: white; }
+    .social-item.yt:hover { background: #ff0000; color: white; }
+
+    /* Footer */
+    footer {
+      background: #1a1a1a;
+      color: #aaa;
+      text-align: center;
+      padding: 2.5rem 1rem;
+      margin-top: 4rem;
+    }
+
+    footer p {
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      nav {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#" class="logo">UTTORON</a>
+    <nav>
+      <button class="nav-btn active" onclick="openTab('home')">Home</button>
+      <button class="nav-btn" onclick="openTab('events')">Events</button>
+      <button class="nav-btn" onclick="openTab('media')">Media</button>
+      <button class="nav-btn" onclick="openTab('magazine')">Magazine</button>
+      <button class="nav-btn" onclick="openTab('contact')">Social & Contact</button>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <section id="home" class="tab-content active">
+      <div class="hero-banner">
+        <h1>Welcome to Uttoron</h1>
+        <p>Celebrating heritage, culture, unity, and artistic expression.</p>
+      </div>
+
+      <div class="info-card">
+        <h3>About Uttoron</h3>
+        <p>
+          <strong>Formation Date:</strong> August 15, 2021<br><br>
+          Uttoron is a cultural group founded to bring together creative minds and celebrate rich artistic traditions. 
+          Through year-round literary, theatrical, and festive events, we strive to build a vibrant community that cherishes its heritage while welcoming contemporary creativity.
+        </p>
+      </div>
+
+      <h2 class="section-title">Highlights</h2>
+      <p class="section-subtitle">Glimpses of our vibrant community moments</p>
+      <div class="home-gallery">
+        <img src="https://picsum.photos/400/300?random=1" alt="Uttoron Highlight 1" />
+        <img src="https://picsum.photos/400/300?random=2" alt="Uttoron Highlight 2" />
+        <img src="https://picsum.photos/400/300?random=3" alt="Uttoron Highlight 3" />
+      </div>
+    </section>
+
+    <section id="events" class="tab-content">
+      <h2 class="section-title">Our Events</h2>
+      <p class="section-subtitle">Celebrations and gatherings hosted by Uttoron</p>
+
+      <div class="event-grid">
+        <div class="event-card">
+          <div class="event-img">
+            <img src="https://picsum.photos/500/300?festive=1" alt="Agomoni Toron">
+          </div>
+          <div class="event-body">
+            <span class="event-badge">Upcoming / Annual</span>
+            <h3 class="event-title">Agomoni Toron 2k26</h3>
+            <p><strong>Date:</strong> October 2026</p>
+            <p style="margin-top: 0.5rem; color: var(--text-muted);">
+              Welcoming the autumn festivities with soulful performances, musical tributes, and traditional celebrations.
+            </p>
+          </div>
+        </div>
+
+        <div class="event-card">
+          <div class="event-img">
+            <img src="https://picsum.photos/500/300?festive=2" alt="Sharod Prangon">
+          </div>
+          <div class="event-body">
+            <span class="event-badge">Cultural Fest</span>
+            <h3 class="event-title">Sharod Prangon</h3>
+            <p><strong>Date:</strong> Autumn Edition</p>
+            <p style="margin-top: 0.5rem; color: var(--text-muted);">
+              A grand gathering celebrating literature, dance dramas, traditional arts, and community feasts.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="media" class="tab-content">
+      <h2 class="section-title">Media Gallery</h2>
+      <p class="section-subtitle">Memories preserved in photos and recordings</p>
+
+      <div class="drive-banner">
+        <h3><i class="fa-brands fa-google-drive"></i> Full Media Archive</h3>
+        <p>Looking for full-resolution event photos and raw recordings?</p>
+        <a href="https://drive.google.com" target="_blank" class="btn-drive">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Google Drive Folder
+        </a>
+      </div>
+
+      <div class="media-section">
+        <h3>Photo Highlights</h3>
+        <div class="home-gallery">
+          <img src="https://picsum.photos/400/300?random=11" alt="Media Photo 1" />
+          <img src="https://picsum.photos/400/300?random=12" alt="Media Photo 2" />
+          <img src="https://picsum.photos/400/300?random=13" alt="Media Photo 3" />
+        </div>
+      </div>
+
+      <div class="media-section">
+        <h3>Performance Videos</h3>
+        <div class="video-grid">
+          <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+          </div>
+          <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="magazine" class="tab-content">
+      <h2 class="section-title">Our Publications</h2>
+      <p class="section-subtitle">Read and download the official Uttoron magazines</p>
+
+      <div class="magazine-grid">
+        <div class="magazine-card">
+          <i class="fa-solid fa-file-pdf magazine-icon"></i>
+          <h3>Uttoron Patrika - 2026 Edition</h3>
+          <p style="color: var(--text-muted); margin: 0.5rem 0;">Essays, poems, artwork, and stories contributed by group members.</p>
+          <a href="sample-magazine-2026.pdf" target="_blank" class="btn-pdf">
+            <i class="fa-solid fa-download"></i> Download PDF
+          </a>
+        </div>
+
+        <div class="magazine-card">
+          <i class="fa-solid fa-file-pdf magazine-icon"></i>
+          <h3>Sharod Sharodiya - Special Edition</h3>
+          <p style="color: var(--text-muted); margin: 0.5rem 0;">A festive compilation celebrating Sharodotsav and autumn tales.</p>
+          <a href="sample-magazine-festive.pdf" target="_blank" class="btn-pdf">
+            <i class="fa-solid fa-download"></i> Download PDF
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="tab-content">
+      <h2 class="section-title">Connect With Us</h2>
+      <p class="section-subtitle">Reach out or follow our social channels</p>
+
+      <div class="contact-container">
+        <div class="contact-box">
+          <h3 style="color: var(--primary); margin-bottom: 1rem;">Social Handles</h3>
+          <div class="social-links">
+            <a href="https://instagram.com" target="_blank" class="social-item insta">
+              <i class="fa-brands fa-instagram"></i>
+              <span>Follow on Instagram</span>
+            </a>
+            <a href="https://facebook.com" target="_blank" class="social-item fb">
+              <i class="fa-brands fa-facebook-f"></i>
+              <span>Follow on Facebook</span>
+            </a>
+            <a href="https://youtube.com" target="_blank" class="social-item yt">
+              <i class="fa-brands fa-youtube"></i>
+              <span>Subscribe on YouTube</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-box">
+          <h3 style="color: var(--primary); margin-bottom: 1rem;">Get In Touch</h3>
+          <p style="margin-bottom: 1rem;">
+            <i class="fa-solid fa-envelope" style="color: var(--primary); width: 25px;"></i>
+            <strong>Email:</strong> contact@uttoron.org
+          </p>
+          <p style="margin-bottom: 1rem;">
+            <i class="fa-solid fa-phone" style="color: var(--primary); width: 25px;"></i>
+            <strong>Phone:</strong> +91 98765 43210
+          </p>
+          <p>
+            <i class="fa-solid fa-location-dot" style="color: var(--primary); width: 25px;"></i>
+            <strong>Headquarters:</strong> Cultural Center, Main Road
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Uttoron. All Rights Reserved.</p>
+    <p style="font-size: 0.8rem; margin-top: 0.5rem; color: #777;">Preserving Culture • Inspiring Expression</p>
+  </footer>
+
+  <script>
+    function openTab(tabName) {
+      // Hide all tabs
+      const contents = document.querySelectorAll('.tab-content');
+      contents.forEach(content => content.classList.remove('active'));
+
+      // Remove active state from nav buttons
+      const buttons = document.querySelectorAll('.nav-btn');
+      buttons.forEach(btn => btn.classList.remove('active'));
+
+      // Activate current tab & button
+      document.getElementById(tabName).classList.add('active');
+      event.currentTarget.classList.add('active');
+
+      // Scroll smoothly to top of content
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+
+</body>
+</html>
